@@ -21,13 +21,6 @@ import { prefixStorageKey } from '../utils/store.utils';
 
 const LANGUAGE_SETTING_KEY = 'languageSetting';
 
-/** The `<html lang>` value for each UI language (the UI code `jp` is not a BCP 47 tag). */
-const HTML_LANG: Record<UiLanguage, string> = {
-  [UiLanguage.EN]: 'en',
-  [UiLanguage.ZH_TW]: 'zh-TW',
-  [UiLanguage.JP]: 'ja',
-};
-
 export function detectUiLanguage(browserLang: string | undefined): UiLanguage {
   const detected = browserLang as UiLanguage | undefined;
   if (detected && SUPPORTED_LANGUAGES.some(({ id }) => id === detected)) {
@@ -35,8 +28,8 @@ export function detectUiLanguage(browserLang: string | undefined): UiLanguage {
   }
   const primary = browserLang?.toLowerCase().split(/[-_]/)[0];
   if (primary === 'ja') {
-    // Browsers report Japanese as "ja" / "ja-JP", but the UI code is "jp".
-    return UiLanguage.JP;
+    // Browsers also report Japanese as "ja-JP".
+    return UiLanguage.JA;
   }
   return UiLanguage.EN;
 }
@@ -54,7 +47,12 @@ export const LanguageSettingStore = signalStore(
   withStorageSync({
     key: prefixStorageKey(LANGUAGE_SETTING_KEY),
     parse(stateString: string) {
-      return { ...getInitialLanguageSetting(), ...JSON.parse(stateString) };
+      const saved = JSON.parse(stateString);
+      // Japanese used to be saved as "jp".
+      if (saved?.uiLanguage === 'jp') {
+        saved.uiLanguage = UiLanguage.JA;
+      }
+      return { ...getInitialLanguageSetting(), ...saved };
     },
   }),
   withState(() => getInitialLanguageSetting()),
@@ -70,7 +68,7 @@ export const LanguageSettingStore = signalStore(
       effect(() => {
         const language = store.uiLanguage();
         translateService.use(language).subscribe(() => {
-          document.documentElement.lang = HTML_LANG[language];
+          document.documentElement.lang = language;
           document.title = translateService.instant('meta.title');
           document
             .querySelector('meta[name="description"]')
