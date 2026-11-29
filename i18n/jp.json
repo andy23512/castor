@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "title": "Castor — CharaChorder を実寸大で表示",
+    "description": "CharaChorder デバイスを画面上で実際の物理サイズで確認できます。銀行カードで一度キャリブレーションするだけで、手に取ったときと同じ大きさで見られます。"
+  },
+  "app": {
+    "viewer-aria-label": "CharaChorder ビューア。キャリブレーション後は矢印キーで移動できます。",
+    "compare-aria-label": "デバイスのサイズを比較",
+    "rotate-aria-label": "モデルを回転",
+    "recenter-aria-label": "デバイスを中央に戻す",
+    "loading": "モデルを読み込み中…",
+    "loading-percent": "モデルを読み込み中… {{ percent }}%",
+    "load-failed": "デバイスのモデルを読み込めませんでした。",
+    "load-failed-hint": "接続を確認して、もう一度お試しください。",
+    "retry": "再試行",
+    "observing": "観察モード — ドラッグで回転、スクロールで拡大縮小。実寸大ではありません。",
+    "actual-size": "実寸大",
+    "calibration-stale": "表示倍率が変わったため、実寸大ではなくなりました。",
+    "it-was-zoom": "ズームのせいです",
+    "calibrate-again": "再キャリブレーション",
+    "actual-size-status": "実寸大 · {{ ppi }} px/インチ",
+    "drag-to-see-rest": "ドラッグで残りの部分を表示",
+    "not-calibrated": "未キャリブレーション — まだ実寸大では表示されていません。",
+    "calibrate": "キャリブレーション",
+    "footer-unofficial-before": "非公式ツールであり、",
+    "footer-unofficial-after": " とは無関係です。キャリブレーション結果はお使いのブラウザー内にのみ保存されます。",
+    "footer-source": "GitHub のソースコード"
+  },
+  "settings": {
+    "title": "画面のキャリブレーション",
+    "intro": "銀行カード、身分証、運転免許証のいずれかを画面に当て、四角形がカードと同じ大きさになるまで角をドラッグしてください。このアプリのすべてのサイズは、この一回の測定をもとに換算されます。",
+    "ruler-intro": "1 インチ = {{ ppi }} px。下の定規で確認してください:",
+    "no-card": "カードが手元にない場合は、ディスプレイの仕様を入力",
+    "logical-resolution": "論理解像度:",
+    "screen-size": "画面サイズ（インチ）:",
+    "zoom-percentage": "ズーム倍率:",
+    "use-value": "この値を使う",
+    "accuracy-note": "公称の画面サイズは丸められていることが多いため、カードに合わせる方法より精度は下がります。",
+    "close": "閉じる",
+    "later": "あとで",
+    "save": "保存",
+    "done": "完了",
+    "language": "言語"
+  },
+  "card-calibration": {
+    "size-aria-label": "カードのサイズ",
+    "rotate-aria-label": "カードを回転",
+    "match-card": "実物のカードに合わせてください"
+  },
+  "size-comparison": {
+    "title": "サイズ比較",
+    "subtitle-actual-calibrated": "実寸大（公表されている寸法にもとづく）。",
+    "subtitle-actual-uncalibrated": "実寸大で表示するには、先にキャリブレーションしてください。",
+    "subtitle-scaled": "画面に収まるよう {{ percent }}% に縮小しています — 実寸大ではありません。",
+    "subtitle-published": "公表されている寸法にもとづいています。",
+    "hide-keyboards": "キーボードを隠す",
+    "show-keyboards": "キーボードと比較",
+    "display-scale-aria-label": "表示倍率",
+    "fit": "全体表示",
+    "actual-size": "実寸大",
+    "close-aria-label": "比較を閉じる",
+    "reference-note": "キーボードの占有面積は一般的なサイズの目安であり、特定の機種のものではありません。"
+  },
+  "references": {
+    "full": "フルサイズキーボード",
+    "tkl": "テンキーレスキーボード",
+    "60": "60% キーボード"
+  }
+}
