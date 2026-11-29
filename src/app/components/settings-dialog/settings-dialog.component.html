@@ -1,15 +1,29 @@
-<h2 mat-dialog-title>Screen Calibration</h2>
+<h2 mat-dialog-title>{{ 'settings.title' | translate }}</h2>
 <mat-dialog-content>
   <p class="mb-4 text-sm opacity-80">
-    Hold a bank card, ID card or driving licence against the screen and drag the
-    corner until the rectangle matches it. Every size in this app is scaled from
-    that one measurement.
+    {{ 'settings.intro' | translate }}
   </p>
 
   <app-card-calibration [ppi]="ppi()" (ppiChange)="setPpi($event)" />
 
+  <div class="mt-4 flex flex-wrap items-center gap-3 text-sm">
+    <span class="opacity-80">{{ 'settings.language' | translate }}</span>
+    <mat-button-toggle-group
+      [value]="uiLanguage()"
+      (change)="setLanguage($event.value)"
+      [attr.aria-label]="'settings.language' | translate"
+      hideSingleSelectionIndicator
+    >
+      @for (language of supportedLanguages; track language.id) {
+        <mat-button-toggle [value]="language.id">
+          {{ language.name }}
+        </mat-button-toggle>
+      }
+    </mat-button-toggle-group>
+  </div>
+
   <p class="mt-4 mb-1 text-sm opacity-80">
-    1 inch = {{ ppiDisplay() }} px. Check it against these rulers:
+    {{ 'settings.ruler-intro' | translate: { ppi: ppiDisplay() } }}
   </p>
   <div>
     <div #inchRuler class="h-[30px]"></div>
@@ -23,12 +37,12 @@
     (click)="toggleAdvanced()"
   >
     <mat-icon>{{ isShowingAdvanced() ? 'expand_less' : 'expand_more' }}</mat-icon>
-    No card at hand? Enter your display specs
+    {{ 'settings.no-card' | translate }}
   </button>
 
   @if (isShowingAdvanced()) {
     <div>
-      Logical Resolution:
+      {{ 'settings.logical-resolution' | translate }}
       <mat-form-field appearance="outline" class="!w-32 compact-form-field">
         <input
           matInput
@@ -50,7 +64,7 @@
       </mat-form-field>
     </div>
     <div>
-      Screen Size (inches):
+      {{ 'settings.screen-size' | translate }}
       <mat-form-field appearance="outline" class="!w-32 compact-form-field">
         <input
           matInput
@@ -63,7 +77,7 @@
       </mat-form-field>
     </div>
     <div>
-      Zoom Percentage:
+      {{ 'settings.zoom-percentage' | translate }}
       <mat-form-field appearance="outline" class="!w-32 compact-form-field">
         <input
           matInput
@@ -99,22 +113,25 @@
         <mi>{{ displaySpecsPpiDisplay() }}</mi>
       </math>
       <button mat-stroked-button type="button" (click)="applyDisplaySpecs()">
-        Use this value
+        {{ 'settings.use-value' | translate }}
       </button>
     </div>
     <p class="mt-2 text-xs opacity-70">
-      The advertised screen size is often rounded, so this is less accurate than
-      matching a card.
+      {{ 'settings.accuracy-note' | translate }}
     </p>
   }
 </mat-dialog-content>
 <mat-dialog-actions align="end">
   @if (isCalibrated()) {
-    <button mat-button mat-dialog-close>Close</button>
+    <button mat-button mat-dialog-close>
+      {{ 'settings.close' | translate }}
+    </button>
   } @else {
-    <button mat-button mat-dialog-close>Later</button>
+    <button mat-button mat-dialog-close>
+      {{ 'settings.later' | translate }}
+    </button>
   }
   <button mat-flat-button (click)="confirmCalibration()">
-    {{ isCalibrated() ? 'Save' : 'Done' }}
+    {{ (isCalibrated() ? 'settings.save' : 'settings.done') | translate }}
   </button>
 </mat-dialog-actions>

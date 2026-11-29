@@ -5,7 +5,7 @@
   [class.cursor-grabbing]="isPanning()"
   tabindex="0"
   role="application"
-  aria-label="CharaChorder viewer. Arrow keys pan when calibrated."
+  [attr.aria-label]="'app.viewer-aria-label' | translate"
   (pointerdown)="onPanStart($event)"
   (pointermove)="onPanMove($event)"
   (pointerup)="onPanEnd($event)"
@@ -22,7 +22,7 @@
 <button
   mat-icon-button
   class="!absolute top-0 left-12"
-  aria-label="Compare device sizes"
+  [attr.aria-label]="'app.compare-aria-label' | translate"
   (click)="openComparison()"
 >
   <mat-icon>straighten</mat-icon>
@@ -31,7 +31,7 @@
   mat-icon-button
   class="!absolute top-0 left-24"
   [attr.aria-pressed]="viewMode() === 'observe'"
-  aria-label="Rotate the model"
+  [attr.aria-label]="'app.rotate-aria-label' | translate"
   [class.!text-cyan-400]="viewMode() === 'observe'"
   (click)="toggleObserve()"
 >
@@ -41,7 +41,7 @@
   <button
     mat-icon-button
     class="!absolute top-0 right-0"
-    aria-label="Move the device back to the centre"
+    [attr.aria-label]="'app.recenter-aria-label' | translate"
     (click)="recenter()"
   >
     <mat-icon>filter_center_focus</mat-icon>
@@ -56,9 +56,9 @@
     ></span>
     <span class="text-sm">
       @if (loadPercent() !== null) {
-        Loading model&hellip; {{ loadPercent() }}%
+        {{ 'app.loading-percent' | translate: { percent: loadPercent() } }}
       } @else {
-        Loading model&hellip;
+        {{ 'app.loading' | translate }}
       }
     </span>
   </div>
@@ -69,10 +69,12 @@
   >
     <mat-icon class="text-red-300">error_outline</mat-icon>
     <span>
-      The device model could not be loaded.<br />
-      Check your connection and try again.
+      {{ 'app.load-failed' | translate }}<br />
+      {{ 'app.load-failed-hint' | translate }}
     </span>
-    <button mat-flat-button (click)="retryLoadingModel()">Retry</button>
+    <button mat-flat-button (click)="retryLoadingModel()">
+      {{ 'app.retry' | translate }}
+    </button>
   </div>
 }
 @if (viewMode() === 'observe') {
@@ -81,9 +83,11 @@
   >
     <span class="flex items-center gap-2">
       <mat-icon class="!h-5 !w-5 !text-[20px] text-cyan-400">3d_rotation</mat-icon>
-      Observing &mdash; drag to rotate, scroll to zoom. Not at actual size.
+      {{ 'app.observing' | translate }}
     </span>
-    <button mat-flat-button (click)="toggleObserve()">Actual size</button>
+    <button mat-flat-button (click)="toggleObserve()">
+      {{ 'app.actual-size' | translate }}
+    </button>
   </div>
 } @else if (isCalibrationStale()) {
   <div
@@ -91,20 +95,22 @@
   >
     <span class="flex items-center gap-2">
       <mat-icon class="!h-5 !w-5 !text-[20px] text-amber-300">zoom_in</mat-icon>
-      The display scale changed, so this is no longer at actual size.
+      {{ 'app.calibration-stale' | translate }}
     </span>
     <button mat-flat-button (click)="adjustForPixelRatio()">
-      It was the zoom
+      {{ 'app.it-was-zoom' | translate }}
     </button>
-    <button mat-button (click)="openSettingsDialog()">Calibrate again</button>
+    <button mat-button (click)="openSettingsDialog()">
+      {{ 'app.calibrate-again' | translate }}
+    </button>
   </div>
 } @else if (isCalibrated()) {
   <div
     class="!absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/5 px-3 py-1 text-xs text-slate-300 ring-1 ring-white/10"
   >
-    Actual size &middot; {{ ppiDisplay() }} px/inch
+    {{ 'app.actual-size-status' | translate: { ppi: ppiDisplay() } }}
     @if (canPan()) {
-      &middot; drag to see the rest
+      &middot; {{ 'app.drag-to-see-rest' | translate }}
     }
   </div>
 } @else {
@@ -113,29 +119,30 @@
   >
     <span class="flex items-center gap-2">
       <mat-icon class="!h-5 !w-5 !text-[20px] text-amber-300">straighten</mat-icon>
-      Not calibrated &mdash; this is not shown at actual size yet.
+      {{ 'app.not-calibrated' | translate }}
     </span>
-    <button mat-flat-button (click)="openSettingsDialog()">Calibrate</button>
+    <button mat-flat-button (click)="openSettingsDialog()">
+      {{ 'app.calibrate' | translate }}
+    </button>
   </div>
 }
 <p
   class="!absolute right-0 bottom-0 left-0 m-0 px-2 text-center text-xs leading-4 text-slate-400"
 >
-  Unofficial tool, not affiliated with
-  <a
+  {{ 'app.footer-unofficial-before' | translate }}<a
     class="underline"
     href="https://www.charachorder.com/"
     target="_blank"
     rel="noopener"
     >CharaChorder</a
-  >. Your calibration stays in your browser.
+  >{{ 'app.footer-unofficial-after' | translate }}
   <a
     class="underline"
     href="https://github.com/andy23512/castor"
     target="_blank"
     rel="noopener"
-    >Source on GitHub</a
-  >.
+    >{{ 'app.footer-source' | translate }}</a
+  >
 </p>
 @if (isComparisonOpen()) {
   <app-size-comparison (closed)="closeComparison()" />

@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "title": "Castor — a CharaChorder at actual size",
+    "description": "See a CharaChorder device at its real, physical size on your screen. Calibrate once against a bank card, and what you see is what you would hold."
+  },
+  "app": {
+    "viewer-aria-label": "CharaChorder viewer. Arrow keys pan when calibrated.",
+    "compare-aria-label": "Compare device sizes",
+    "rotate-aria-label": "Rotate the model",
+    "recenter-aria-label": "Move the device back to the centre",
+    "loading": "Loading model…",
+    "loading-percent": "Loading model… {{ percent }}%",
+    "load-failed": "The device model could not be loaded.",
+    "load-failed-hint": "Check your connection and try again.",
+    "retry": "Retry",
+    "observing": "Observing — drag to rotate, scroll to zoom. Not at actual size.",
+    "actual-size": "Actual size",
+    "calibration-stale": "The display scale changed, so this is no longer at actual size.",
+    "it-was-zoom": "It was the zoom",
+    "calibrate-again": "Calibrate again",
+    "actual-size-status": "Actual size · {{ ppi }} px/inch",
+    "drag-to-see-rest": "drag to see the rest",
+    "not-calibrated": "Not calibrated — this is not shown at actual size yet.",
+    "calibrate": "Calibrate",
+    "footer-unofficial-before": "Unofficial tool, not affiliated with ",
+    "footer-unofficial-after": ". Your calibration stays in your browser.",
+    "footer-source": "Source on GitHub"
+  },
+  "settings": {
+    "title": "Screen Calibration",
+    "intro": "Hold a bank card, ID card or driving licence against the screen and drag the corner until the rectangle matches it. Every size in this app is scaled from that one measurement.",
+    "ruler-intro": "1 inch = {{ ppi }} px. Check it against these rulers:",
+    "no-card": "No card at hand? Enter your display specs",
+    "logical-resolution": "Logical Resolution:",
+    "screen-size": "Screen Size (inches):",
+    "zoom-percentage": "Zoom Percentage:",
+    "use-value": "Use this value",
+    "accuracy-note": "The advertised screen size is often rounded, so this is less accurate than matching a card.",
+    "close": "Close",
+    "later": "Later",
+    "save": "Save",
+    "done": "Done",
+    "language": "Language"
+  },
+  "card-calibration": {
+    "size-aria-label": "Card size",
+    "rotate-aria-label": "Rotate the card",
+    "match-card": "Match a real card"
+  },
+  "size-comparison": {
+    "title": "Size comparison",
+    "subtitle-actual-calibrated": "Actual size, from published dimensions.",
+    "subtitle-actual-uncalibrated": "Calibrate first for this to be at actual size.",
+    "subtitle-scaled": "Scaled to {{ percent }}% to fit — not actual size.",
+    "subtitle-published": "From published dimensions.",
+    "hide-keyboards": "Hide keyboards",
+    "show-keyboards": "Vs a keyboard",
+    "display-scale-aria-label": "Display scale",
+    "fit": "Fit",
+    "actual-size": "Actual size",
+    "close-aria-label": "Close the comparison",
+    "reference-note": "Keyboard footprints are typical sizes, not any one model."
+  },
+  "references": {
+    "full": "Full-size keyboard",
+    "tkl": "TKL keyboard",
+    "60": "60% keyboard"
+  }
+}

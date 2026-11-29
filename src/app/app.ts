@@ -15,6 +15,7 @@ import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   ACESFilmicToneMapping,
   AmbientLight,
@@ -49,6 +50,7 @@ import { clampPanOffset, pixelsToMetres } from './utils/pan.utils';
     MatButton,
     MatIconButton,
     SizeComparisonComponent,
+    TranslatePipe,
   ],
   selector: 'app-root',
   templateUrl: './app.html',

@@ -2121,6 +2121,8 @@ __metadata:
     "@angular/router": "npm:~21.2.26"
     "@eslint/js": "npm:^9.8.0"
     "@ngrx/signals": "npm:^21.1.1"
+    "@ngx-translate/core": "npm:^17.0.0"
+    "@ngx-translate/http-loader": "npm:^17.0.0"
     "@nx/angular": "npm:23.3.3"
     "@nx/eslint": "npm:23.3.3"
     "@nx/eslint-plugin": "npm:23.3.3"
@@ -3365,6 +3367,30 @@ __metadata:
     rxjs:
       optional: true
   checksum: 10c0/27f640bb610e7cdf2ebbf7350258a1fcf9a9aa6b381bb8b02bc057f40db091be66ac004f6a860be940b39a8b13e7172b88ce149e669041d15a71e0c2d1b35086
+  languageName: node
+  linkType: hard
+
+"@ngx-translate/core@npm:^17.0.0":
+  version: 17.0.0
+  resolution: "@ngx-translate/core@npm:17.0.0"
+  dependencies:
+    tslib: "npm:^2.3.0"
+  peerDependencies:
+    "@angular/common": ">=16"
+    "@angular/core": ">=16"
+  checksum: 10c0/c1f51c788c76081c5e13d7b504fe2e9a868d965e2f67d60b45260104f45096984f2a21bab62136754f51b70d41a01f30dced6f8518393a8d1f910ab7082923e3
+  languageName: node
+  linkType: hard
+
+"@ngx-translate/http-loader@npm:^17.0.0":
+  version: 17.0.0
+  resolution: "@ngx-translate/http-loader@npm:17.0.0"
+  dependencies:
+    tslib: "npm:^2.3.0"
+  peerDependencies:
+    "@angular/common": ">=16"
+    "@angular/core": ">=16"
+  checksum: 10c0/88bfc4c965a990c807d730082619a7ea6ab01673feb16b6edd1a9ae2b3155d325677cb1f14bbc55979fd703d5b9932db62f2338295486a80150503d299e0d364
   languageName: node
   linkType: hard
 

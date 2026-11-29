@@ -16,6 +16,7 @@ import {
 } from '@angular/material/button-toggle';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
 import { COMPARISON_DEVICES, Device } from '../../models/device.models';
 import { REFERENCE_OBJECTS } from '../../models/reference.models';
 import { ScreenSettingStore } from '../../stores/screen-setting.store';
@@ -24,6 +25,8 @@ import { mmToPixels } from '../../utils/pan.utils';
 interface Box {
   id: string;
   name: string;
+  /** Translation key for the name; devices are proper nouns and have none. */
+  nameKey?: string;
   widthMm: number;
   depthMm: number;
   widthPx: number;
@@ -53,7 +56,13 @@ const byAreaDesc = (a: Box, b: Box): number =>
   host: {
     class: 'absolute inset-0 z-10 flex flex-col bg-[#14161b]',
   },
-  imports: [MatIcon, MatIconButton, MatButtonToggle, MatButtonToggleGroup],
+  imports: [
+    MatIcon,
+    MatIconButton,
+    MatButtonToggle,
+    MatButtonToggleGroup,
+    TranslatePipe,
+  ],
 })
 export class SizeComparisonComponent {
   public readonly closed = output<void>();
@@ -87,6 +96,7 @@ export class SizeComparisonComponent {
     return REFERENCE_OBJECTS.map((ref) => ({
       id: ref.id,
       name: ref.name,
+      nameKey: `references.${ref.id}`,
       widthMm: ref.widthMm,
       depthMm: ref.depthMm,
       widthPx: mmToPixels(ref.widthMm, ppi),

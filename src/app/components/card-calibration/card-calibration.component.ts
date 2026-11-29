@@ -13,6 +13,7 @@ import {
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatSlider, MatSliderThumb } from '@angular/material/slider';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   CARD_CORNER_RADIUS_INCHES,
   CARD_LONG_EDGE_INCHES,
@@ -26,7 +27,7 @@ import {
   selector: 'app-card-calibration',
   templateUrl: 'card-calibration.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatIcon, MatIconButton, MatSlider, MatSliderThumb],
+  imports: [MatIcon, MatIconButton, MatSlider, MatSliderThumb, TranslatePipe],
 })
 export class CardCalibrationComponent {
   /** CSS pixels per inch, matched against a real ID-1 card. */

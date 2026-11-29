@@ -4,7 +4,7 @@
   <mat-slider class="grow" [min]="minPpi" [max]="maxPpi" step="0.5">
     <input
       matSliderThumb
-      aria-label="Card size"
+      [attr.aria-label]="'card-calibration.size-aria-label' | translate"
       [value]="ppi()"
       (valueChange)="ppi.set($event)"
     />
@@ -12,7 +12,7 @@
   <button
     mat-icon-button
     type="button"
-    aria-label="Rotate the card"
+    [attr.aria-label]="'card-calibration.rotate-aria-label' | translate"
     [disabled]="mustRotate()"
     (click)="toggleRotation()"
   >
@@ -28,7 +28,7 @@
     [style.border-radius.px]="cardCornerRadius()"
   >
     <span class="pointer-events-none px-2 text-center">
-      Match a real card
+      {{ 'card-calibration.match-card' | translate }}
     </span>
     <div
       class="absolute right-0 bottom-0 flex h-9 w-9 cursor-nwse-resize touch-none items-end justify-end bg-amber-300/90 p-1 text-black"

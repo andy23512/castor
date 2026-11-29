@@ -1,17 +1,22 @@
 <header class="flex items-start justify-between gap-4 px-5 py-4">
   <div>
-    <h1 class="text-lg font-medium text-slate-100">Size comparison</h1>
+    <h1 class="text-lg font-medium text-slate-100">
+      {{ 'size-comparison.title' | translate }}
+    </h1>
     <p class="mt-0.5 text-sm text-slate-400">
       @if (mode() === 'actual') {
         @if (isCalibrated()) {
-          Actual size, from published dimensions.
+          {{ 'size-comparison.subtitle-actual-calibrated' | translate }}
         } @else {
-          Calibrate first for this to be at actual size.
+          {{ 'size-comparison.subtitle-actual-uncalibrated' | translate }}
         }
       } @else if (isScaledDown()) {
-        Scaled to {{ scalePercent() }}% to fit &mdash; not actual size.
+        {{
+          'size-comparison.subtitle-scaled'
+            | translate: { percent: scalePercent() }
+        }}
       } @else {
-        From published dimensions.
+        {{ 'size-comparison.subtitle-published' | translate }}
       }
     </p>
   </div>
@@ -23,18 +28,31 @@
       (click)="toggleReferences()"
     >
       <mat-icon>keyboard</mat-icon>
-      {{ showReferences() ? 'Hide keyboards' : 'Vs a keyboard' }}
+      {{
+        (showReferences()
+          ? 'size-comparison.hide-keyboards'
+          : 'size-comparison.show-keyboards'
+        ) | translate
+      }}
     </button>
     <mat-button-toggle-group
       [value]="mode()"
       (change)="setMode($event.value)"
-      aria-label="Display scale"
+      [attr.aria-label]="'size-comparison.display-scale-aria-label' | translate"
       hideSingleSelectionIndicator
     >
-      <mat-button-toggle value="fit">Fit</mat-button-toggle>
-      <mat-button-toggle value="actual">Actual size</mat-button-toggle>
+      <mat-button-toggle value="fit">{{
+        'size-comparison.fit' | translate
+      }}</mat-button-toggle>
+      <mat-button-toggle value="actual">{{
+        'size-comparison.actual-size' | translate
+      }}</mat-button-toggle>
     </mat-button-toggle-group>
-    <button mat-icon-button aria-label="Close the comparison" (click)="close()">
+    <button
+      mat-icon-button
+      [attr.aria-label]="'size-comparison.close-aria-label' | translate"
+      (click)="close()"
+    >
       <mat-icon>close</mat-icon>
     </button>
   </div>
@@ -71,7 +89,7 @@
           [style.color]="box.color"
           [style.background-color]="'#14161bcc'"
         >
-          {{ box.name }}
+          {{ box.nameKey ? (box.nameKey | translate) : box.name }}
         </span>
       </div>
     }
@@ -99,7 +117,7 @@
             class="inline-block h-3 w-3 shrink-0 rounded-sm border border-dashed"
             [style.border-color]="referenceColor"
           ></span>
-          <span>{{ box.name }}</span>
+          <span>{{ box.nameKey ? (box.nameKey | translate) : box.name }}</span>
           <span class="text-slate-500">
             {{ box.widthMm }} &times; {{ box.depthMm }} mm
           </span>
@@ -109,7 +127,7 @@
   </ul>
   @if (showReferences()) {
     <p class="mt-2 text-xs text-slate-500">
-      Keyboard footprints are typical sizes, not any one model.
+      {{ 'size-comparison.reference-note' | translate }}
     </p>
   }
 </footer>

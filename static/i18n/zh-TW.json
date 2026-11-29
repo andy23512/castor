@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "title": "Castor — 以實際尺寸檢視 CharaChorder",
+    "description": "在螢幕上以真實的實體尺寸檢視 CharaChorder 裝置。只要用銀行卡校準一次，您看到的就是實際拿在手上的大小。"
+  },
+  "app": {
+    "viewer-aria-label": "CharaChorder 檢視器。校準後可用方向鍵平移。",
+    "compare-aria-label": "比較裝置尺寸",
+    "rotate-aria-label": "旋轉模型",
+    "recenter-aria-label": "將裝置移回中央",
+    "loading": "正在載入模型…",
+    "loading-percent": "正在載入模型… {{ percent }}%",
+    "load-failed": "無法載入裝置模型。",
+    "load-failed-hint": "請檢查網路連線後再試一次。",
+    "retry": "重試",
+    "observing": "觀察模式 — 拖曳可旋轉，捲動可縮放。目前不是實際尺寸。",
+    "actual-size": "實際尺寸",
+    "calibration-stale": "顯示比例已變更，因此目前不是實際尺寸。",
+    "it-was-zoom": "是縮放造成的",
+    "calibrate-again": "重新校準",
+    "actual-size-status": "實際尺寸 · {{ ppi }} px/英吋",
+    "drag-to-see-rest": "拖曳可查看其餘部分",
+    "not-calibrated": "尚未校準 — 目前顯示的還不是實際尺寸。",
+    "calibrate": "校準",
+    "footer-unofficial-before": "非官方工具，與 ",
+    "footer-unofficial-after": " 無關。您的校準資料只會保存在您的瀏覽器中。",
+    "footer-source": "GitHub 原始碼"
+  },
+  "settings": {
+    "title": "螢幕校準",
+    "intro": "請將銀行卡、身分證或駕照貼在螢幕上，並拖曳角落，直到矩形與卡片大小一致。本工具中所有尺寸都是依這一次的量測換算而來。",
+    "ruler-intro": "1 英吋 = {{ ppi }} px。請用下方的尺規確認：",
+    "no-card": "手邊沒有卡片？改為輸入螢幕規格",
+    "logical-resolution": "邏輯解析度：",
+    "screen-size": "螢幕尺寸（英吋）：",
+    "zoom-percentage": "縮放比例：",
+    "use-value": "使用此數值",
+    "accuracy-note": "標示的螢幕尺寸通常是四捨五入後的數字，因此準確度不如用卡片校準。",
+    "close": "關閉",
+    "later": "稍後",
+    "save": "儲存",
+    "done": "完成",
+    "language": "語言"
+  },
+  "card-calibration": {
+    "size-aria-label": "卡片大小",
+    "rotate-aria-label": "旋轉卡片",
+    "match-card": "請對照實際的卡片"
+  },
+  "size-comparison": {
+    "title": "尺寸比較",
+    "subtitle-actual-calibrated": "實際尺寸，依官方公布的規格繪製。",
+    "subtitle-actual-uncalibrated": "請先校準，才能顯示實際尺寸。",
+    "subtitle-scaled": "已縮小至 {{ percent }}% 以符合畫面 — 不是實際尺寸。",
+    "subtitle-published": "依官方公布的規格繪製。",
+    "hide-keyboards": "隱藏鍵盤",
+    "show-keyboards": "與鍵盤比較",
+    "display-scale-aria-label": "顯示比例",
+    "fit": "符合畫面",
+    "actual-size": "實際尺寸",
+    "close-aria-label": "關閉比較",
+    "reference-note": "鍵盤的佔地面積是常見的大致尺寸，並非特定型號。"
+  },
+  "references": {
+    "full": "全尺寸鍵盤",
+    "tkl": "TKL 鍵盤",
+    "60": "60% 鍵盤"
+  }
+}

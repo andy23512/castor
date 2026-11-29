@@ -12,6 +12,10 @@ import {
 import { FormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import {
+  MatButtonToggle,
+  MatButtonToggleGroup,
+} from '@angular/material/button-toggle';
+import {
   MatDialogActions,
   MatDialogClose,
   MatDialogContent,
@@ -21,8 +25,14 @@ import {
 import { MatFormField } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
+import { TranslatePipe } from '@ngx-translate/core';
 import Ruler from '@scena/ruler';
+import {
+  SUPPORTED_LANGUAGES,
+  UiLanguage,
+} from '../../models/language-setting.models';
 import { ScreenSetting } from '../../models/screen-setting.models';
+import { LanguageSettingStore } from '../../stores/language-setting.store';
 import { ScreenSettingStore } from '../../stores/screen-setting.store';
 import { CardCalibrationComponent } from '../card-calibration/card-calibration.component';
 
@@ -37,15 +47,21 @@ import { CardCalibrationComponent } from '../card-calibration/card-calibration.c
     MatDialogContent,
     MatDialogTitle,
     MatButton,
+    MatButtonToggle,
+    MatButtonToggleGroup,
     MatFormField,
     MatIcon,
     MatInput,
     FormsModule,
+    TranslatePipe,
     CardCalibrationComponent,
   ],
 })
 export class SettingsDialogComponent {
   private readonly screenSettingStore = inject(ScreenSettingStore);
+  private readonly languageSettingStore = inject(LanguageSettingStore);
+  protected readonly uiLanguage = this.languageSettingStore.uiLanguage;
+  protected readonly supportedLanguages = SUPPORTED_LANGUAGES;
   private readonly dialogRef =
     inject<MatDialogRef<SettingsDialogComponent>>(MatDialogRef);
   protected readonly logicalResolutionWidth =
@@ -99,6 +115,10 @@ export class SettingsDialogComponent {
         textFormat: (value) => (value === 1 ? `${value} cm` : `${value}`),
       });
     });
+  }
+
+  protected setLanguage(language: UiLanguage): void {
+    this.languageSettingStore.set('uiLanguage', language);
   }
 
   protected setPpi(ppi: number): void {
