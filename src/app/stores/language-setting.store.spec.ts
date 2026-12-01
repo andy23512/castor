@@ -38,6 +38,25 @@ describe('LanguageSettingStore', () => {
     expect(create('zh-TW').uiLanguage()).toBe(UiLanguage.ZH_TW);
   });
 
+  it('maps the Traditional Chinese codes to zh-TW (zh, zh-Hant, zh-Hant-TW, zh-HK, zh-MO)', () => {
+    for (const code of [
+      'zh',
+      'zh-Hant',
+      'zh-Hant-TW',
+      'zh-HK',
+      'zh-MO',
+      'zh_TW',
+    ]) {
+      expect(create(code).uiLanguage(), code).toBe(UiLanguage.ZH_TW);
+    }
+  });
+
+  it('uses English for Simplified Chinese (zh-CN, zh-Hans, zh-SG)', () => {
+    for (const code of ['zh-CN', 'zh-Hans', 'zh-Hans-CN', 'zh-SG']) {
+      expect(create(code).uiLanguage(), code).toBe(UiLanguage.EN);
+    }
+  });
+
   it('uses English when the browser language is not supported', () => {
     expect(create('fr').uiLanguage()).toBe(UiLanguage.EN);
   });

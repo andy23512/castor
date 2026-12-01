@@ -21,15 +21,21 @@ import { prefixStorageKey } from '../utils/store.utils';
 
 const LANGUAGE_SETTING_KEY = 'languageSetting';
 
+/** Maps browser languages such as "ja-JP" or "zh-Hant-TW" to a supported language. */
 export function detectUiLanguage(browserLang: string | undefined): UiLanguage {
   const detected = browserLang as UiLanguage | undefined;
   if (detected && SUPPORTED_LANGUAGES.some(({ id }) => id === detected)) {
     return detected;
   }
-  const primary = browserLang?.toLowerCase().split(/[-_]/)[0];
+  const lower = browserLang?.toLowerCase() ?? '';
+  const primary = lower.split(/[-_]/)[0];
   if (primary === 'ja') {
     // Browsers also report Japanese as "ja-JP".
     return UiLanguage.JA;
+  }
+  if (primary === 'zh') {
+    // Simplified Chinese is not offered, so it falls back to English.
+    return /^zh[-_](cn|sg|hans)/.test(lower) ? UiLanguage.EN : UiLanguage.ZH_TW;
   }
   return UiLanguage.EN;
 }
