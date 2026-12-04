@@ -57,3 +57,4 @@ __screenshots__/
 
 # Ignore the generated PnP loaders
 .pnp.*
+CLAUDE.md
